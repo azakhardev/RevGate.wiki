@@ -1,5 +1,3 @@
-# Architecture Overview
-
 RevGate separates the **control plane** (configuration, authentication, telemetry, and webhook orchestration) from target repositories using a central **GitHub App**. Target repositories do not require any embedded workflow files or bot scripts.
 
 ## Three-Service Monorepo
