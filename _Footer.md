@@ -1,0 +1,1 @@
+**RevGate** — Open-source AI Code Review platform (MIT License) | [Repository](https://github.com/azakhardev/RevGate) · [Contributing](https://github.com/azakhardev/RevGate/blob/main/CONTRIBUTING.md) · [Report an Issue](https://github.com/azakhardev/RevGate/issues)
