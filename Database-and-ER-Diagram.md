@@ -1,5 +1,3 @@
-# Database & ER Diagram
-
 > **Status:** Work in progress — this page will be populated as the PostgreSQL schema and migrations in `apps/core` are finalized.
 
 ## Planned Core Entities
