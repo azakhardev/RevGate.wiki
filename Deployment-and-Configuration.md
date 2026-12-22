@@ -44,14 +44,17 @@ RevGate supports a **combined approach**: a root `.env` file for Docker Compose 
 
 | Variable | Scope | Description |
 | --- | --- | --- |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT` | Root / `core` | PostgreSQL database credentials and exposed port (default `5432`, DB `ai_code_review`) |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT` | Root / `core` | PostgreSQL database credentials and exposed port (default `5432`, DB `rev_gate`) |
 | `POSTGRES_HOST` | `core` | Database hostname (`postgres` inside Docker, `localhost` for local dev) |
 | `REDIS_HOST`, `REDIS_PORT` | Root / `core` / `worker` | Redis message broker host and port (default `6379`) |
 | `CORE_PORT` | Root / `core` | Exposed port for the Spring Boot API (default `8080`) |
 | `WORKER_PORT` | Root / `worker` | Exposed port for the Node.js AI worker (default `3001`) |
 | `WEB_PORT` | Root / `web` | Exposed port for the React frontend (default `5173`) |
+| `VITE_API_URL` | Root / `web` | Base URL of the Core API for the React frontend (default `http://localhost:8080`). Passed as a Docker `build.arg` when building `revgate-web`. |
+| `CORS_ALLOWED_ORIGINS` | Root / `core` | Comma-separated list of allowed frontend origins for CORS (default `http://localhost:5173,http://127.0.0.1:5173`) |
+| `LOG_LEVEL`, `LOG_LEVEL_APP` | Root / `core` | Root and application/request logging levels (e.g., `INFO` / `DEBUG`) |
 | `OPENAI_API_KEY` | Root / `worker` | API key for the LLM provider used during code review inference |
 
-> **Security:** Never place secrets inside `apps/web/.env` (`VITE_*` variables are bundled into client-side JavaScript). All `.env` files are ignored by `.dockerignore` and are never embedded in GHCR images.
+> **Security:** Never place secrets inside `apps/web/.env` (`VITE_*` variables are bundled into client-side JavaScript at build time). All `.env` files are ignored by `.dockerignore` and are never embedded in GHCR images.
 
 > *Full environment variables (including GitHub App credentials, webhook secrets, and OAuth/JWT configuration) will be documented as the final MVP version is released.*
